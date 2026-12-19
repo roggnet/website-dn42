@@ -1,6 +1,6 @@
 baseURL = 'https://dn42.roggnet.com/'
 languageCode = 'en-us'
-title = 'rogg@dn42'
+title = 'ggrt@dn42'
 disableKinds = ['taxonomy', 'term']
 
 [markup]
@@ -18,4 +18,4 @@ disableKinds = ['taxonomy', 'term']
     noClasses = false
 
 [params]
-  description = 'rogg on dn42 — AS4242423930, running bgpgg'
+  description = 'ggrt on dn42 — AS4242423930'
