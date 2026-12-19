@@ -3,8 +3,6 @@ title = 'Peering'
 desc = 'Open peering policy. Every session lands on a router running ggrt.'
 +++
 
-> **Auto-peering is coming.** You'll be able to sign in with your dn42 maintainer and get a session set up in under a minute, with no email round-trip. Until then, peering is by email and set up by hand.
-
 ## Our side
 
 | | |
