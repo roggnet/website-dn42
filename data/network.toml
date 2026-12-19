@@ -26,14 +26,3 @@ originates = "172.23.211.16/28"
 open = false
 dashboard = "/dashboards/cmh1/"
 
-[[peers]]
-name = "Kioubit"
-asn = "AS4242423914"
-pop = "SEA1"
-kind = "uplink"
-
-[[peers]]
-name = "Nedifinita"
-asn = "AS4242420454"
-pop = "SEA1"
-kind = "peer"

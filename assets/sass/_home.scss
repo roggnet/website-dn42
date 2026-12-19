@@ -246,38 +246,6 @@
   }
 }
 
-// Peers table
-.table-wrap {
-  overflow-x: auto;
-}
-
-.peers {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.92rem;
-
-  th, td {
-    text-align: left;
-    padding: 12px 20px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  th {
-    font: 500 0.72rem var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--fg-faint);
-  }
-
-  tr:last-child td {
-    border-bottom: 0;
-  }
-
-  .mono {
-    font-size: 0.85rem;
-  }
-}
-
 // CTA band
 .cta {
   display: flex;

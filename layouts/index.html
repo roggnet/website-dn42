@@ -55,28 +55,6 @@
 
 <section class="section">
   <div class="container">
-    <h2>Peers</h2>
-    <p class="section-lede">Current eBGP sessions.</p>
-    <div class="card table-wrap">
-      <table class="peers">
-        <thead><tr><th>Network</th><th>ASN</th><th>POP</th><th>Type</th></tr></thead>
-        <tbody>
-          {{ range $n.peers }}
-          <tr>
-            <td>{{ .name }}</td>
-            <td class="mono">{{ .asn }}</td>
-            <td class="mono">{{ .pop }}</td>
-            <td><span class="badge{{ if eq .kind "uplink" }} badge-ok{{ end }}">{{ .kind }}</span></td>
-          </tr>
-          {{ end }}
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
     <div class="cta card">
       <div>
         <h2>Want to peer?</h2>
