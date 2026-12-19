@@ -1,13 +1,91 @@
 {{ define "main" }}
-<div class="container">
-  <article class="doc">
-    <div class="doc-content">
-      {{ .Content }}
+{{ $n := hugo.Data.network }}
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow"><span class="badge badge-ok"><span class="dot"></span>live on dn42</span></p>
+    <h1><span class="asn">{{ $n.asn }}</span><br>runs on ggrt.</h1>
+    <div class="hero-lede">{{ .Content }}</div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ "/peering/" | relURL }}">Peer with us →</a>
+      <a class="btn" href="{{ "/dashboards/" | relURL }}">Live dashboards</a>
     </div>
-    <h2 class="pop-heading">POPs</h2>
-    <div id="pop-map" class="pop-map" aria-label="Map of ggrt POPs: SEA1 (Seattle) and CMH1 (Columbus)"></div>
-  </article>
-</div>
+
+    <div class="facts card">
+      {{ range slice
+        (dict "label" "ASN" "value" $n.asn)
+        (dict "label" "IPv4" "value" $n.ipv4)
+        (dict "label" "IPv6" "value" $n.ipv6)
+        (dict "label" "Daemon" "value" "ggbgpd (Rust)" "nocopy" true)
+      }}
+      <div class="fact">
+        <p class="fact-label">{{ .label }}</p>
+        <p class="fact-value">{{ .value }}</p>
+        {{ if not .nocopy }}<button class="copy" type="button" data-copy="{{ .value }}" aria-label="Copy {{ .label }}">copy</button>{{ end }}
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Network</h2>
+    <p class="section-lede">{{ len $n.pops }} POPs joined by iBGP. External sessions terminate at the edge over WireGuard.</p>
+    <div class="network">
+      <div id="pop-map" class="pop-map" aria-label="Map of POPs"></div>
+      <div class="pops">
+        {{ range $n.pops }}
+        <a class="pop card" href="{{ .dashboard | relURL }}">
+          <div class="pop-head">
+            <p class="pop-name">{{ .name }}</p>
+            {{ if .open }}<span class="badge badge-ok">open for peering</span>{{ else }}<span class="badge">internal</span>{{ end }}
+          </div>
+          <p class="pop-meta">{{ .city }} · {{ .role }}</p>
+          <dl>
+            <dt>Region</dt><dd>{{ .region }}</dd>
+            <dt>Originates</dt><dd>{{ .originates }}</dd>
+            <dt>Role</dt><dd>{{ .detail }}</dd>
+          </dl>
+        </a>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Peers</h2>
+    <p class="section-lede">Current eBGP sessions.</p>
+    <div class="card table-wrap">
+      <table class="peers">
+        <thead><tr><th>Network</th><th>ASN</th><th>POP</th><th>Type</th></tr></thead>
+        <tbody>
+          {{ range $n.peers }}
+          <tr>
+            <td>{{ .name }}</td>
+            <td class="mono">{{ .asn }}</td>
+            <td class="mono">{{ .pop }}</td>
+            <td><span class="badge{{ if eq .kind "uplink" }} badge-ok{{ end }}">{{ .kind }}</span></td>
+          </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta card">
+      <div>
+        <h2>Want to peer?</h2>
+        <p>WireGuard + MP-BGP over IPv6 link-local. Self-service auto-peering is on the way.</p>
+      </div>
+      <a class="btn btn-primary" href="{{ "/peering/" | relURL }}">Peering details →</a>
+    </div>
+  </div>
+</section>
 
 <link rel="stylesheet"
   href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -20,46 +98,44 @@
 <script>
   (function () {
     var pops = [
-      { name: 'SEA1', coords: [47.6062, -122.3321], url: '/dashboards/sea1/' },
-      { name: 'CMH1', coords: [39.9612, -82.9988], url: '/dashboards/cmh1/' }
+      {{- range $n.pops }}
+      { name: {{ .name }}, coords: [{{ index .coords 0 }}, {{ index .coords 1 }}], url: {{ .dashboard | relURL }} },
+      {{- end }}
     ];
-    var map = L.map('pop-map', {
-      scrollWheelZoom: true,
-      minZoom: 2,
-      maxBounds: [[-85, -180], [85, 180]],
-      maxBoundsViscosity: 1.0
-    });
+    var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var css = getComputedStyle(document.documentElement);
+    var accent = css.getPropertyValue('--accent').trim();
+    var fg = css.getPropertyValue('--fg').trim();
+    var bg = css.getPropertyValue('--bg-elev').trim();
+
+    var map = L.map('pop-map', { scrollWheelZoom: false, minZoom: 2, zoomSnap: 0.25 });
     map.attributionControl.setPrefix(false);
-    // Esri Light Gray Canvas: keyless. (CARTO basemaps now serve an
-    // "API KEY REQUIRED" watermark tile without a key.)
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    // Esri Canvas basemaps are keyless (CARTO now watermarks keyless tiles).
+    var base = dark ? 'Dark_Gray_Base' : 'Light_Gray_Base';
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_' + base + '/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 16,
-      noWrap: true,
-      attribution: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      attribution: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(map);
-    var markers = pops.map(function (p) {
+
+    L.polyline(pops.map(function (p) { return p.coords; }), {
+      color: accent, weight: 2, dashArray: '6 6', opacity: 0.9
+    }).addTo(map).bindTooltip('iBGP', { sticky: true });
+
+    pops.forEach(function (p) {
       function go() { window.location.href = p.url; }
       var m = L.circleMarker(p.coords, {
-        radius: 7,
-        color: '#ffffff',
-        weight: 3,
-        fillColor: '#2a2a2a',
-        fillOpacity: 1
+        radius: 8, color: bg, weight: 3, fillColor: accent, fillOpacity: 1
       }).addTo(map);
-      m.bindTooltip(p.name, { permanent: true, direction: 'top', className: 'pop-label', interactive: true });
+      m.bindTooltip(p.name, { permanent: true, direction: 'top', offset: [0, -8], className: 'pop-label', interactive: true });
       m.on('click', go);
       m.on('tooltipopen', function (e) {
         var el = e.tooltip.getElement();
         el.style.cursor = 'pointer';
         el.addEventListener('click', go);
       });
-      return m;
     });
-    var ibgp = L.polyline(pops.map(function (p) { return p.coords; }), {
-      color: '#2a2a2a',
-      weight: 1.5
-    }).addTo(map).bindTooltip('iBGP');
-    map.setView([25, -30], 2);
+
+    map.fitBounds(L.latLngBounds(pops.map(function (p) { return p.coords; })).pad(0.6));
   })();
 </script>
 {{ end }}

@@ -1,10 +1,11 @@
-// Main entry point for SCSS
-// Import order matters - variables first, then reset, then components
+// Entry point. Theme tokens are CSS custom properties so light/dark follow
+// the OS setting with no JS.
 
-@import 'variables';
 @import 'reset';
-@import 'layout';
-@import 'shared';
+@import 'tokens';
+@import 'base';
 @import 'header';
-@import 'syntax';
+@import 'home';
+@import 'prose';
 @import 'dashboards';
+@import 'syntax';

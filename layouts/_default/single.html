@@ -1,34 +1,31 @@
 {{ define "main" }}
 <div class="container">
-  <article class="doc">
-    <nav class="breadcrumb">
-      <a href="{{ "/" | relURL }}">Home</a>
+  <div class="page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ "/" | relURL }}">home</a>
       {{- range .Ancestors.Reverse -}}
-        {{- if ne .Kind "home" }} &gt; <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{- end -}}
-      {{- end }} &gt; {{ .Title }}
+        {{- if ne .Kind "home" }} / <a href="{{ .RelPermalink }}">{{ lower .Title }}</a>{{- end -}}
+      {{- end }} / {{ lower .Title }}
     </nav>
-
-    <header>
-      <h1>{{ .Title }}</h1>
-      {{ with .Params.grafana_src }}
-      <a class="full-page-link" href="{{ . }}" target="_blank" rel="noopener">View full page</a>
-      {{ end }}
-    </header>
-
-    <div class="doc-content">
-      {{ .Content }}
-    </div>
-
-    {{ if eq .Section "dashboards" }}
-      {{ with .Params.grafana_src }}
-      <iframe class="grafana-embed" src="{{ . }}" title="{{ $.Title }} dashboard" loading="lazy"></iframe>
-      {{ else }}
-      <div class="dashboard-placeholder">
-        <p>Live dashboard coming soon.</p>
-        <!-- TODO: set grafana_src in this page's front matter to a public Grafana board or snapshot URL. Needs a public TLS endpoint for Grafana + allow_embedding. For an HN launch, prefer a snapshot URL (static, zero origin load) over a live board on the CMH1 nano. -->
+    <div class="page-head-row">
+      <div>
+        <h1>{{ .Title }}</h1>
+        {{ with .Params.desc }}<p class="page-lede">{{ . }}</p>{{ end }}
       </div>
+      {{ with .Params.grafana_src }}
+      <a class="btn" href="{{ . }}" target="_blank" rel="noopener">Open full page ↗</a>
       {{ end }}
+    </div>
+  </div>
+
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+
+  {{ if eq .Section "dashboards" }}
+    {{ with .Params.grafana_src }}
+    <iframe class="grafana-embed" src="{{ . }}" title="{{ $.Title }} dashboard" loading="lazy"></iframe>
+    {{ else }}
+    <div class="dashboard-placeholder"><p>Live dashboard coming soon.</p></div>
     {{ end }}
-  </article>
+  {{ end }}
 </div>
 {{ end }}

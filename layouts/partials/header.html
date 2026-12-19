@@ -1,12 +1,15 @@
 <header class="header">
-  <div class="container header-container">
-    <div class="logo">
-      <a href="{{ "/" | relURL }}">ggrt<span class="logo-tag">@dn42</span></a>
-    </div>
-    <nav>
+  <div class="container header-inner">
+    <a class="logo" href="{{ "/" | relURL }}">
+      <img src="{{ "favicon.svg" | relURL }}" alt="" width="22" height="22">
+      <span>ggrt<span class="logo-tag">@dn42</span></span>
+    </a>
+    <nav aria-label="Main">
       <ul>
-        <li><a href="{{ "/dashboards/" | relURL }}">Dashboards</a></li>
-        <li><a href="https://www.roggnet.com/" target="_blank" rel="noopener">roggnet.com</a></li>
+        {{ $sec := .Section }}
+        <li><a href="{{ "/dashboards/" | relURL }}"{{ if eq $sec "dashboards" }} class="active" aria-current="page"{{ end }}>Dashboards</a></li>
+        <li class="nav-external"><a href="https://ggrt.roggnet.com/" target="_blank" rel="noopener">ggrt ↗</a></li>
+        <li><a class="nav-cta" href="{{ "/peering/" | relURL }}">Peer with us</a></li>
       </ul>
     </nav>
   </div>

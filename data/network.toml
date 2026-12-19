@@ -1,0 +1,39 @@
+# Single source of truth for the network facts shown on the site.
+asn = "AS4242423930"
+ipv4 = "172.23.211.0/27"
+ipv6 = "fd0d:fbde:bca5::/48"
+contact = "dn42@roggnet.com"
+
+[[pops]]
+name = "SEA1"
+city = "Seattle, US"
+region = "us-west-2"
+coords = [47.6062, -122.3321]
+role = "dn42 edge"
+detail = "Terminates external WireGuard + eBGP sessions"
+originates = "172.23.211.0/28"
+open = true
+dashboard = "/dashboards/sea1/"
+
+[[pops]]
+name = "CMH1"
+city = "Columbus, US"
+region = "us-east-2"
+coords = [39.9612, -82.9988]
+role = "internal + monitoring"
+detail = "iBGP to SEA1, hosts Prometheus + Grafana"
+originates = "172.23.211.16/28"
+open = false
+dashboard = "/dashboards/cmh1/"
+
+[[peers]]
+name = "Kioubit"
+asn = "AS4242423914"
+pop = "SEA1"
+kind = "uplink"
+
+[[peers]]
+name = "Nedifinita"
+asn = "AS4242420454"
+pop = "SEA1"
+kind = "peer"

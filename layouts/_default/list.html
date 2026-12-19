@@ -1,19 +1,21 @@
 {{ define "main" }}
 <div class="container">
-  <article class="doc">
-    <nav class="breadcrumb">
-      <a href="{{ "/" | relURL }}">Home</a> &gt; {{ .Title }}
-    </nav>
+  <div class="page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ "/" | relURL }}">home</a> / {{ lower .Title }}</nav>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.desc }}<p class="page-lede">{{ . }}</p>{{ end }}
+  </div>
 
-    {{ if .Pages }}
-    <ul class="doc-list">
-      {{ range .Pages.ByWeight }}
-      <li>
-        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-      </li>
-      {{ end }}
-    </ul>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+
+  <div class="dash-grid">
+    {{ range .Pages.ByWeight }}
+    <a class="dash-card card" href="{{ .RelPermalink }}">
+      <h2>{{ .Title }}</h2>
+      {{ with .Params.desc }}<p>{{ . }}</p>{{ end }}
+      <span class="dash-open">Open dashboard →</span>
+    </a>
     {{ end }}
-  </article>
+  </div>
 </div>
 {{ end }}

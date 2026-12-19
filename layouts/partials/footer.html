@@ -1,5 +1,11 @@
 <footer class="footer">
-  <div class="container">
-    <p>{{ now.Year }} roggnet</p>
+  <div class="container footer-inner">
+    <span>© {{ now.Year }} roggnet · {{ hugo.Data.network.asn }}</span>
+    <ul>
+      <li><a href="https://ggrt.roggnet.com/" target="_blank" rel="noopener">ggrt</a></li>
+      <li><a href="https://www.roggnet.com/" target="_blank" rel="noopener">roggnet.com</a></li>
+      <li><a href="https://dn42.dev/" target="_blank" rel="noopener">dn42</a></li>
+      <li><a href="mailto:{{ hugo.Data.network.contact }}">Contact</a></li>
+    </ul>
   </div>
 </footer>

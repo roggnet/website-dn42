@@ -1,5 +1,5 @@
 baseURL = 'https://dn42.roggnet.com/'
-languageCode = 'en-us'
+locale = 'en-US'
 title = 'ggrt@dn42'
 disableKinds = ['taxonomy', 'term']
 
@@ -18,4 +18,4 @@ disableKinds = ['taxonomy', 'term']
     noClasses = false
 
 [params]
-  description = 'ggrt on dn42 — AS4242423930'
+  description = 'AS4242423930 on dn42, running the ggrt BGP stack in Rust. Open for peering.'
