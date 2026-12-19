@@ -1,4 +1,4 @@
-baseURL = 'https://dn42.roggnetwork.com/'
+baseURL = 'https://dn42.roggnet.com/'
 languageCode = 'en-us'
 title = 'rogg@dn42'
 disableKinds = ['taxonomy', 'term']
