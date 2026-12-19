@@ -141,6 +141,10 @@
 .pop-map {
   min-height: 420px;
   border-radius: var(--radius);
+
+  @media (max-width: $bp-md) {
+    min-height: 300px;
+  }
   border: 1px solid var(--border);
   background: var(--bg-sunk);
   overflow: hidden;

@@ -86,7 +86,9 @@
     var fg = css.getPropertyValue('--fg').trim();
     var bg = css.getPropertyValue('--bg-elev').trim();
 
-    var map = L.map('pop-map', { scrollWheelZoom: false, minZoom: 2, zoomSnap: 0.25 });
+    // On touch screens a one-finger drag scrolls the page instead of panning
+    // the map; pinch still zooms.
+    var map = L.map('pop-map', { scrollWheelZoom: false, dragging: !L.Browser.mobile, minZoom: 2, zoomSnap: 0.25 });
     map.attributionControl.setPrefix(false);
     // Esri Canvas basemaps are keyless (CARTO now watermarks keyless tiles).
     var base = dark ? 'Dark_Gray_Base' : 'Light_Gray_Base';
